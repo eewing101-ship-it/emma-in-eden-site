@@ -63,7 +63,40 @@ Between the two sizes, scale headings with `clamp()`. Switch to the phone layout
 
 **One video.** The order down the page is heading, products, then the affiliate line. The video itself isn't shown here. The products are arranged loosely on one large light green circle. The design shows three. For more than four, use the shop all layout in the same spot so the names stay readable.
 
-**Logo.** Emma's handwritten "eie" with the pomegranate tulip, in dark green. The artwork is the SVG inside `design/pages.html`. It is 190px wide at the top right on desktop, lined up with the left edge of the menu, and 104px wide at the top left on phones. It links to the links page and its label is "Emma in Eden, home".
+**Logo.** Emma's handwritten "eie" with the pomegranate tulip, in dark green. The artwork is `design/logo/emma-in-eden-logo.svg`, and the same drawing is inside `design/pages.html`. It is 190px wide at the top right on desktop, lined up with the left edge of the menu, and 104px wide at the top left on phones. It links to the links page and its label is "Emma in Eden, home".
+
+## Logo files
+
+Everything is in `design/logo`. Empty boxes haven't been decided. Ask Emma instead of filling them in.
+
+| File | What it is | Colors | Width to height | Where it's used |
+|---|---|---|---|---|
+| `emma-in-eden-logo` (SVG, PNG) | The logo: cursive "eie" with one tulip as the dot on the i | `--dark-green` writing, `--pomegranate` tulip | 531 : 309 | Top of every page |
+| `emma-in-eden-logo-white` (SVG, PNG) | The logo in one color | `--white` | 531 : 309 | |
+| `emma-in-eden-logo-on-dark` (SVG, PNG) | The logo for dark backgrounds | `--white` writing, `--light-green` tulip | 531 : 309 | |
+| `emma-in-eden-logo-three-tulips` (SVG, PNG) | The logo with a tulip on each letter | `--dark-green` writing, `--light-green`, `--pomegranate` and `--light-green` tulips | 531 : 344 | |
+| `emma-in-eden-profile` (SVG, PNG) | The logo on a white square, 1080 x 1080px | Same as the logo, on `--white` | 1 : 1 | |
+| `emma-in-eden-full-name` (SVG, PNG) | "emma in eden" as a slanted handwritten signature, no tulip | `--dark-green` | 2325 : 261 | |
+| `emma-in-eden-full-name-white` (SVG, PNG) | The signature in one color | `--white` | 2325 : 261 | |
+| `emma-in-eden-tulip` (SVG, PNG) | The tulip on its own | `--pomegranate` | 142.5 : 178 | |
+| `emma-in-eden-tulip-pencil` (PNG only) | The same tulip, colored in with pencil, 1898 x 2402px | Shades of `--pomegranate` | 1898 : 2402 | |
+
+- Every file has a clear background except the profile picture.
+- The gaps between the pencil strokes are clear too, so the background shows through them.
+- The lettering is drawn, not typed. There is no font to install, so don't retype it.
+- "eie" stands for Emma in Eden.
+- The dark green writing was compared with lighter greens and teal. Emma chose to keep the dark green.
+
+| Logo rule | Decision |
+|---|---|
+| Smallest size | |
+| Clear space around it | |
+| Browser tab icon | |
+| Social profile picture | |
+| Where the signature is used | |
+| Where the three-tulip logo is used | |
+| Where the pencil tulip is used | |
+| Hover on the logo | |
 
 ## Hover and tap
 
@@ -98,8 +131,19 @@ Turn off the movement for people who have `prefers-reduced-motion` set.
 - No typed-in prices, and no Amazon star ratings or reviews.
 - Store links use `rel="sponsored nofollow"`.
 
+## Not decided yet
+
+| Item | Decision |
+|---|---|
+| Layout wider than 1280px | |
+| Links page when a link fails to open | |
+| Shop videos page with no videos | |
+| Shop all page with no products | |
+| Picture that fails to load | |
+
 ## Still needed
 
+- [ ] The empty boxes in the Logo files and Not decided yet tables
 - [ ] Screenshot, title and product list for each video. The pictures in the design are stand-ins.
 - [ ] Product pictures that are allowed to be used and cut out. Amazon has its own rules about its images, so check them before editing any.
 - [ ] Email address
