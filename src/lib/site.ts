@@ -12,6 +12,7 @@ export const siteConfig = {
   amazonAssociateLine:
     "As an Amazon Associate I earn from qualifying purchases.",
   email: "emmaonloop@gmail.com",
+  formSubmitToken: "dd008ea4ff7489f70a8ddf21c9e647cc",
   tiktokUrl: "https://www.tiktok.com/@emma.in.eden_",
   instagramUrl: "https://www.instagram.com/emma.in.eden/",
 } as const;

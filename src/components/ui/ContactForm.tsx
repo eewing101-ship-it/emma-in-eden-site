@@ -55,15 +55,19 @@ export function ContactForm() {
     setStatus("sending");
     setErrorText("");
 
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(() => controller.abort(), 10000);
+
     try {
       const response = await fetch(
-        `https://formsubmit.co/ajax/${siteConfig.email}`,
+        `https://formsubmit.co/ajax/${siteConfig.formSubmitToken}`,
         {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
             Accept: "application/json",
           },
+          signal: controller.signal,
           body: JSON.stringify({
             name: name.trim(),
             email: email.trim(),
@@ -75,7 +79,15 @@ export function ContactForm() {
         },
       );
 
-      if (!response.ok) {
+      const data = (await response.json()) as {
+        success?: string | boolean;
+        message?: string;
+      };
+
+      const ok =
+        response.ok && (data.success === true || data.success === "true");
+
+      if (!ok) {
         setStatus("error");
         setErrorText(
           "I couldn't send that right now. You can email me directly below.",
@@ -90,8 +102,10 @@ export function ContactForm() {
     } catch {
       setStatus("error");
       setErrorText(
-        "I couldn't send that right now. You can email me directly below.",
+        "That took too long to send. You can email me directly below.",
       );
+    } finally {
+      window.clearTimeout(timeoutId);
     }
   }
 
