@@ -87,7 +87,7 @@ export default function HomePage() {
           </nav>
         </div>
 
-        <div className="mt-10 flex flex-col items-center gap-3 md:mt-0">
+        <div className="mt-8 flex flex-col items-center gap-3 md:mt-0">
           <Image
             src="/logo-full-name.svg"
             alt="Emma in Eden"
