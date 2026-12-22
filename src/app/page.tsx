@@ -15,7 +15,7 @@ export default function HomePage() {
       </div>
 
       {/* Left: massive poster-scale hero heading filling desktop width & height */}
-      <div className="flex flex-1 items-center md:pb-[3vh]">
+      <div className="flex items-center md:flex-1 md:pb-[3vh]">
         <div className="flex w-fit flex-col items-center">
           <h1>
             <Link
