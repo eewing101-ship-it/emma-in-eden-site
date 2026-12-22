@@ -29,7 +29,7 @@ export default async function VideosPage() {
   const videos = await listVideos();
 
   return (
-    <main className="mx-auto min-h-screen w-full max-w-[1280px] overflow-x-clip px-6 pb-10 pt-6 md:px-10 md:pb-16 md:pt-10">
+    <main className="mx-auto min-h-screen w-full max-w-[1680px] overflow-x-clip px-6 pb-10 pt-6 md:px-[3.5vw] md:pb-16 md:pt-10">
       <div className="flex flex-col md:flex-row md:items-start md:justify-between md:gap-12">
         {/* Main content column */}
         <div className="min-w-0 flex-1">
