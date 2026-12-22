@@ -1,30 +1,155 @@
 @import "tailwindcss";
 
 :root {
-  --background: #faf9f6;
-  --surface: #ffffff;
-  --foreground: #1f2421;
-  --muted: #5c635b;
-  --border: #e4e2da;
-  --accent: #3b5545;
-  --accent-hover: #2f4538;
-  --accent-foreground: #ffffff;
+  --white: #ffffff;
+  --dark-green: #112f2c;
+  --light-green: #96d1aa;
+  --pomegranate: #b71f57;
+  --teal: #099197;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-surface: var(--surface);
-  --color-foreground: var(--foreground);
-  --color-muted: var(--muted);
-  --color-border: var(--border);
-  --color-accent: var(--accent);
-  --color-accent-hover: var(--accent-hover);
-  --color-accent-foreground: var(--accent-foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-white: var(--white);
+  --color-dark-green: var(--dark-green);
+  --color-light-green: var(--light-green);
+  --color-pomegranate: var(--pomegranate);
+  --color-teal: var(--teal);
+  --font-serif: var(--font-playfair), Georgia, serif;
+  --font-sans: var(--font-unbounded), Verdana, sans-serif;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
+@layer base {
+  html {
+    background: var(--white);
+    color: var(--dark-green);
+  }
+
+  body {
+    margin: 0;
+    background: var(--white);
+    color: var(--dark-green);
+    font-family: var(--font-unbounded), Verdana, sans-serif;
+    font-weight: 300;
+    font-size: 14px;
+    line-height: 1.6;
+    letter-spacing: -0.05em;
+    text-transform: lowercase;
+  }
+
+  @media (min-width: 768px) {
+    body {
+      font-size: 16px;
+    }
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 3px solid var(--teal);
+    outline-offset: 6px;
+    border-radius: 6px;
+  }
+}
+
+@layer components {
+  /* Preserve normal capitalization for the Amazon Associate affiliate line */
+  .affiliate-line {
+    font-size: 12px;
+    line-height: 1.5;
+    letter-spacing: -0.03em;
+    text-transform: none;
+    color: var(--dark-green);
+  }
+
+  /* Big Playfair Display headings */
+  .heading-display {
+    font-family: var(--font-playfair), Georgia, serif;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 0.92;
+  }
+
+  /* Tiny "my" inside "shop my videos" */
+  .shop-my-inline {
+    font-size: 0.27em;
+    letter-spacing: -0.02em;
+    margin: 0 -0.2em 0 0.42em;
+  }
+
+  .shop-my-stacked {
+    display: flex;
+    align-items: baseline;
+  }
+
+  .shop-my-stacked .my-word {
+    flex: 1;
+    text-align: center;
+    font-size: 0.27em;
+    letter-spacing: -0.02em;
+  }
+
+  /* Links and hover */
+  .eie-link {
+    text-decoration: none;
+    transition: color 0.2s;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Vertical menu with 2px light green line */
+  .menu-line {
+    position: relative;
+  }
+
+  .menu-line::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: var(--line-inset, 18px);
+    bottom: var(--line-inset, 18px);
+    border-left: 2px solid var(--light-green);
+  }
+
+  /* Video cover card */
+  .video-cover-frame {
+    overflow: hidden;
+    border-radius: 20px;
+    transition: transform 0.5s cubic-bezier(0.2, 1.5, 0.4, 1);
+  }
+
+  @media (min-width: 768px) {
+    .video-cover-frame {
+      border-radius: 28px;
+    }
+  }
+
+  .video-cover:hover .video-cover-frame,
+  .video-cover:active .video-cover-frame {
+    transform: translateY(-8px) rotate(-1.5deg);
+  }
+
+  /* Product cut-out pick */
+  .product-pick-img {
+    filter: drop-shadow(0 18px 16px rgba(17, 47, 44, 0.22));
+    transition: transform 0.5s cubic-bezier(0.2, 1.6, 0.4, 1);
+  }
+
+  .product-pick:hover .product-pick-img,
+  .product-pick:active .product-pick-img {
+    transform: translateY(-10px) rotate(-4deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Keep hover/active teal above utility color classes */
+.eie-link:hover,
+.eie-link:active {
+  color: var(--teal);
 }

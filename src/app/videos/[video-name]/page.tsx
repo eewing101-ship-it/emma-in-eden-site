@@ -1,34 +1,38 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { BackLink } from "@/components/ui/BackLink";
-import { Container } from "@/components/ui/Container";
-import { ProductCard } from "@/components/products/ProductCard";
-import { getProductsByVideo, getVideoBySlug, getVideos } from "@/lib/catalog";
+import { AffiliateLine } from "@/components/ui/AffiliateLine";
+import { BrandLogo } from "@/components/ui/BrandLogo";
+import { ProductPick } from "@/components/ui/ProductPick";
+import { SideMenu } from "@/components/ui/SideMenu";
+import {
+  findVideoBySlug,
+  findVideoWithProducts,
+  listVideos,
+} from "@/lib/repositories/catalog-repository";
 import { siteConfig } from "@/lib/site";
+
+const CIRCLE_SEQUENCE = ["light-green", "pomegranate", "teal"] as const;
 
 interface VideoPageProps {
   params: Promise<{ "video-name": string }>;
 }
 
-export function generateStaticParams() {
-  const videoParams = getVideos().map((video) => ({
-    "video-name": video.slug,
-  }));
-
-  if (videoParams.length === 0) {
+export async function generateStaticParams() {
+  const videos = await listVideos();
+  if (videos.length === 0) {
     return [{ "video-name": "_empty" }];
   }
 
-  return videoParams;
+  return videos.map((video) => ({
+    "video-name": video.slug,
+  }));
 }
 
 export async function generateMetadata({
   params,
 }: VideoPageProps): Promise<Metadata> {
   const { "video-name": slug } = await params;
-  const video = getVideoBySlug(slug);
+  const video = await findVideoBySlug(slug);
 
   if (!video) {
     return {
@@ -38,57 +42,106 @@ export async function generateMetadata({
 
   return {
     title: video.title,
+    description: `Products featured in ${video.title}.`,
+    openGraph: {
+      title: `${video.title} | Emma in Eden`,
+      description: `Products featured in ${video.title}.`,
+      url: `/videos/${video.slug}`,
+    },
   };
 }
 
 export default async function VideoDetailPage({ params }: VideoPageProps) {
   const { "video-name": slug } = await params;
-  const video = getVideoBySlug(slug);
+  const video = await findVideoWithProducts(slug);
 
   if (!video) {
     notFound();
   }
 
-  const products = getProductsByVideo(video.slug);
+  const useShopAllLayout = video.products.length > 4;
 
   return (
-    <section className="py-12 sm:py-16">
-      <Container className="flex flex-col gap-8">
-        <div className="flex flex-col gap-4">
-          <BackLink href="/videos" label="All videos" />
-
-          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-border bg-border/40">
-            <Image
-              src={video.screenshotSrc}
-              alt={video.screenshotAlt}
-              fill
-              sizes="(max-width: 672px) 100vw, 624px"
-              className="object-cover"
-              priority
-            />
+    <main className="mx-auto min-h-screen w-full max-w-[1280px] overflow-x-clip px-5 pb-6 pt-[14px] md:px-[30px] md:pb-12 md:pt-[14px]">
+      <div className="flex flex-col md:flex-row md:items-start md:justify-between md:gap-8">
+        <div className="min-w-0 flex-1">
+          <div className="mb-3 md:hidden">
+            <BrandLogo />
           </div>
 
-          <h1 className="text-3xl font-semibold tracking-tight text-foreground">
+          <h1
+            className="heading-display max-w-[880px] break-words text-pomegranate"
+            style={{
+              fontSize: "clamp(64px, 11.7vw, 150px)",
+            }}
+          >
             {video.title}
           </h1>
-          <p className="text-sm text-muted">{siteConfig.affiliateNote}</p>
+
+          <p className="mt-4 max-w-[330px] md:ml-2.5 md:mt-5">
+            {siteConfig.videoDetailIntro}
+          </p>
+
+          {video.products.length === 0 ? (
+            <p className="mt-10 md:ml-2.5">
+              There are no products listed for this video yet.
+            </p>
+          ) : useShopAllLayout ? (
+            /* >4 products: use the shop all layout with cycling circles */
+            <div className="mt-10 grid grid-cols-2 gap-x-5 gap-y-10 md:ml-2.5 md:grid-cols-3 md:gap-x-12 md:gap-y-14">
+              {video.products.map((product, index) => {
+                const circleColor =
+                  index % 2 === 0
+                    ? CIRCLE_SEQUENCE[
+                        Math.floor(index / 2) % CIRCLE_SEQUENCE.length
+                      ]
+                    : undefined;
+                const staggerClass =
+                  index % 2 === 1 ? "mt-6 md:mt-9" : "mt-0";
+
+                return (
+                  <ProductPick
+                    key={product.id}
+                    product={product}
+                    circleColor={circleColor}
+                    className={staggerClass}
+                  />
+                );
+              })}
+            </div>
+          ) : (
+            /* 1-4 products: loosely arranged on one large light green circle */
+            <div className="relative mx-auto mt-8 flex min-h-[392px] max-w-[580px] flex-wrap items-center justify-center gap-6 px-4 py-10 md:mt-10 md:min-h-[580px] md:gap-10">
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute left-1/2 top-1/2 aspect-square w-[392px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-light-green md:w-[580px]"
+              />
+              {video.products.map((product, index) => (
+                <ProductPick
+                  key={product.id}
+                  product={product}
+                  className={`relative z-10 w-[140px] md:w-[210px] ${
+                    index === 1 ? "md:-mt-12" : ""
+                  }`.trim()}
+                />
+              ))}
+            </div>
+          )}
+
+          <AffiliateLine className="mt-10 md:mx-auto md:max-w-[720px] md:text-center" />
         </div>
 
-        <div className="flex flex-col gap-4">
-          {products.map((product) => (
-            <ProductCard key={product.id} product={product} />
-          ))}
-        </div>
+        {/* Desktop right column: logo + vertical menu */}
+        <aside className="hidden md:flex md:w-[200px] md:shrink-0 md:flex-col md:pt-[14px]">
+          <div className="mb-[190px]">
+            <BrandLogo />
+          </div>
+          <SideMenu active="video" variant="desktop" />
+        </aside>
+      </div>
 
-        <div className="pt-2">
-          <Link
-            href="/shop"
-            className="text-sm font-medium text-foreground underline underline-offset-4 transition-colors hover:text-muted"
-          >
-            Shop all products
-          </Link>
-        </div>
-      </Container>
-    </section>
+      {/* Mobile bottom nav */}
+      <SideMenu active="video" variant="mobile" />
+    </main>
   );
 }
