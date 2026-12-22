@@ -105,7 +105,7 @@ export function SideMenu({ active, variant }: SideMenuProps) {
     <nav
       aria-label="Site navigation"
       className="menu-line flex flex-col pl-6"
-      style={{ "--line-inset": "21px" } as React.CSSProperties}
+      style={{ "--line-inset": "16px" } as React.CSSProperties}
     >
       <Link
         href="/videos"
