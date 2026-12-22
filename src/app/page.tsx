@@ -87,17 +87,17 @@ export default function HomePage() {
           </nav>
         </div>
 
-        <div className="mt-32 flex flex-col items-center gap-3 md:mt-0">
+        <div className="mt-32 flex flex-row items-center justify-between gap-4 md:mt-0 md:flex-col md:gap-3">
           <Image
             src="/logo-full-name.svg"
             alt="Emma in Eden"
-            width={180}
-            height={20}
-            className="pointer-events-none h-[18px] w-auto md:hidden"
+            width={160}
+            height={18}
+            className="pointer-events-none h-[16px] w-auto md:hidden"
           />
           <Link
             href="/disclosure"
-            className="eie-link inline-flex min-h-[44px] items-center text-[12px] text-pomegranate md:min-h-0 md:py-1 md:text-[clamp(11px,0.8vw,14px)]"
+            className="eie-link inline-flex min-h-[44px] items-center whitespace-nowrap text-[12px] text-pomegranate md:min-h-0 md:py-1 md:text-[clamp(11px,0.8vw,14px)]"
           >
             Affiliate disclosure
           </Link>
