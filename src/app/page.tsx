@@ -8,15 +8,16 @@ export default function HomePage() {
     "eie-link flex min-h-[72px] items-center whitespace-nowrap text-[24px] text-dark-green md:min-h-[clamp(60px,9.5vh,112px)] md:text-[clamp(20px,1.8vw,32px)]";
 
   return (
-    <main className="relative flex min-h-[100dvh] w-full flex-col overflow-x-clip px-6 pb-16 pt-5 md:flex-row md:items-stretch md:justify-between md:gap-[2.5vw] md:px-[2.8vw] md:py-[2vh]">
+    <main className="relative flex min-h-[100dvh] w-full flex-col overflow-x-clip px-6 pb-16 pt-5 md:gap-[2vh] md:px-[2.8vw] md:py-[2vh]">
       {/* Mobile top-left logo */}
       <div className="mb-4 md:hidden">
         <BrandLogo />
       </div>
 
-      {/* Left: massive poster-scale hero heading filling desktop width & height */}
-      <div className="mt-10 flex items-center md:mt-0 md:flex-1 md:pb-[3vh]">
-        <div className="flex w-fit flex-col items-center">
+      {/* Main content row */}
+      <div className="flex flex-col md:flex-1 md:flex-row md:items-center md:justify-between md:gap-[2.5vw]">
+        {/* Left: massive poster-scale hero heading filling desktop width & height */}
+        <div className="mt-10 flex items-center md:mt-0 md:flex-1">
           <h1>
             <Link
               href="/videos"
@@ -29,21 +30,10 @@ export default function HomePage() {
               <span className="block">videos</span>
             </Link>
           </h1>
-
-          {/* Desktop-only emma in eden wordmark centered under shop my videos */}
-          <Image
-            src="/logo-full-name.svg"
-            alt="Emma in Eden"
-            width={320}
-            height={36}
-            className="pointer-events-none hidden h-[clamp(24px,2.2vw,38px)] w-auto md:relative md:top-6 md:mt-4 md:block"
-          />
         </div>
-      </div>
 
-      {/* Right column: logo + menu grouped together, disclosure pinned bottom */}
-      <div className="mt-24 flex flex-col md:mt-0 md:w-[clamp(185px,15.5vw,280px)] md:shrink-0">
-        <div className="flex flex-col md:my-auto">
+        {/* Right column: logo + menu grouped together */}
+        <div className="mt-24 flex flex-col md:mt-0 md:w-[clamp(185px,15.5vw,280px)] md:shrink-0">
           <div className="hidden md:mb-6 md:block">
             <BrandLogo className="md:w-[clamp(135px,12vw,220px)]" />
           </div>
@@ -86,15 +76,21 @@ export default function HomePage() {
             </Link>
           </nav>
         </div>
+      </div>
 
-        <div className="mt-32 flex flex-row items-center justify-between gap-4 md:mt-0 md:flex-col md:gap-3">
+      {/* Bottom row: mobile stacked / desktop same horizontal line */}
+      <footer className="mt-32 flex flex-col items-center gap-3 md:mt-0 md:flex-row md:items-center md:justify-between md:gap-[2.5vw]">
+        <div className="flex justify-center md:flex-1 md:justify-start">
           <Image
             src="/logo-full-name.svg"
             alt="Emma in Eden"
-            width={160}
-            height={18}
-            className="pointer-events-none h-[16px] w-auto md:hidden"
+            width={320}
+            height={36}
+            className="pointer-events-none h-[18px] w-auto md:h-[clamp(24px,2.2vw,38px)]"
           />
+        </div>
+
+        <div className="flex justify-center md:w-[clamp(185px,15.5vw,280px)] md:shrink-0">
           <Link
             href="/disclosure"
             className="eie-link inline-flex min-h-[44px] items-center whitespace-nowrap text-[12px] text-pomegranate md:min-h-0 md:py-1 md:text-[clamp(11px,0.8vw,14px)]"
@@ -102,8 +98,7 @@ export default function HomePage() {
             Affiliate disclosure
           </Link>
         </div>
-      </div>
-
+      </footer>
     </main>
   );
 }
