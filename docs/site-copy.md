@@ -25,7 +25,7 @@ Everything shows in lowercase on the site except the affiliate line.
 
 **Links:**
 
-1. Shop videos (the big heading)
+1. Shop my videos (the big heading, with a small "my")
 2. Shop all
 3. TikTok
 4. Instagram
@@ -38,7 +38,7 @@ Everything shows in lowercase on the site except the affiliate line.
 
 **Browser tab:** Shop videos | Emma in Eden
 
-**Heading:** Shop videos
+**Heading:** Shop my videos (small "my")
 
 **Line under it:** Tap the one you just watched.
 

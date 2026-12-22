@@ -8,8 +8,8 @@ The feel is a links page crossed with a ShopMy page. It should look like someone
 
 | Page | Address | Heading | Heading color |
 |---|---|---|---|
-| Links (landing) | `/` | shop videos | Pomegranate |
-| Shop videos | `/videos` | shop videos | Teal |
+| Links (landing) | `/` | shop my videos | Pomegranate |
+| Shop videos | `/videos` | shop my videos | Teal |
 | One video | `/videos/[video-name]` | the video's title | Pomegranate |
 | Shop all | `/shop` | shop all | Dark green |
 | Affiliate disclosure | `/disclosure` | affiliate disclosure | Not designed yet |
@@ -48,6 +48,8 @@ All text is lowercase, set with `text-transform: lowercase` so the written copy 
 | Menu on other pages | 20px, 62px per row | 15.5px, one row at the bottom |
 | Body and captions | 16px | 14px |
 | Affiliate line and link | 12px | 12px |
+
+In the "shop my videos" heading, "my" is small: 0.27em of the heading size, in the same font and color, on the same baseline as "shop". When the heading is on two lines, center "my" between the end of "shop" and the end of "videos". When it's on one line, keep the space on both sides of it even. The menus still say "shop videos".
 
 Between the two sizes, scale headings with `clamp()`. Switch to the phone layout below 768px.
 
