@@ -78,8 +78,13 @@ export default async function VideoDetailPage({ params }: VideoPageProps) {
             {video.title}
           </h1>
 
-          <p className="mt-4 max-w-[330px] md:ml-2.5 md:mt-5">
-            {siteConfig.videoDetailIntro}
+          <p className="mt-4 max-w-[440px] md:ml-1 md:mt-5">
+            {siteConfig.videoDetailIntro.split(". ").map((part, i, arr) => (
+              <span key={i} className="block">
+                {part}
+                {i < arr.length - 1 ? "." : ""}
+              </span>
+            ))}
           </p>
 
           {video.products.length === 0 ? (

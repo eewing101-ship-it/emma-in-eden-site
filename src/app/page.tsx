@@ -21,7 +21,7 @@ export default function HomePage() {
           <h1>
             <Link
               href="/videos"
-              className="eie-link heading-display block text-pomegranate"
+              className="eie-link heading-display inline-block w-fit text-pomegranate"
               style={{
                 fontSize: "clamp(108px, 25.8vw, 330px)",
               }}

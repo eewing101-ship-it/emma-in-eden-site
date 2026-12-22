@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import { SideMenu } from "@/components/ui/SideMenu";
 import { VideoCover } from "@/components/ui/VideoCover";
@@ -38,13 +39,13 @@ export default async function VideosPage() {
 
           {/* Heading: one line desktop, two lines phone */}
           <h1
-            className="heading-display text-teal"
+            className="heading-display text-pomegranate"
             style={{
               fontSize: "clamp(88px, 13.75vw, 176px)",
             }}
           >
             {/* Mobile stacked */}
-            <span className="md:hidden">
+            <span className="inline-block w-fit md:hidden">
               <span className="shop-my-stacked">
                 <span>Shop</span>
                 <span className="my-word">my</span>
@@ -66,11 +67,8 @@ export default async function VideosPage() {
                 const desktopOffset =
                   DESKTOP_STAGGER[index % DESKTOP_STAGGER.length];
 
-                return (
-                  <div
-                    key={index}
-                    className={`block ${mobileOffset} ${desktopOffset}`}
-                  >
+                const content = (
+                  <>
                     <div
                       className={`video-cover-frame relative w-full ${item.color} ${
                         item.tall
@@ -87,6 +85,23 @@ export default async function VideosPage() {
                     <span className="mt-3 block leading-[1.35] text-dark-green/60">
                       {item.label}
                     </span>
+                  </>
+                );
+
+                return index === 0 ? (
+                  <Link
+                    key={index}
+                    href="/videos/preview"
+                    className={`eie-link video-cover group block ${mobileOffset} ${desktopOffset}`}
+                  >
+                    {content}
+                  </Link>
+                ) : (
+                  <div
+                    key={index}
+                    className={`block ${mobileOffset} ${desktopOffset}`}
+                  >
+                    {content}
                   </div>
                 );
               })}

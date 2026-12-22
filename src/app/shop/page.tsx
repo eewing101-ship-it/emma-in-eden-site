@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { AffiliateLine } from "@/components/ui/AffiliateLine";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import { ProductPick } from "@/components/ui/ProductPick";
@@ -19,6 +18,15 @@ export const metadata: Metadata = {
 
 const CIRCLE_SEQUENCE = ["light-green", "pomegranate", "teal"] as const;
 
+const PLACEHOLDER_PICKS = [
+  { circle: "bg-light-green" },
+  { circle: "bg-light-green/20" },
+  { circle: "bg-pomegranate" },
+  { circle: "bg-pomegranate/15" },
+  { circle: "bg-teal" },
+  { circle: "bg-teal/15" },
+] as const;
+
 export default async function ShopPage() {
   const products = await listProducts();
 
@@ -31,7 +39,7 @@ export default async function ShopPage() {
           </div>
 
           <h1
-            className="heading-display text-dark-green"
+            className="heading-display text-pomegranate"
             style={{
               fontSize: "clamp(88px, 12.8vw, 164px)",
             }}
@@ -47,14 +55,25 @@ export default async function ShopPage() {
           <p className="mt-4 md:ml-2.5 md:mt-5">{siteConfig.shopAllIntro}</p>
 
           {products.length === 0 ? (
-            <div className="mt-10 flex flex-col items-start gap-3 md:ml-2.5">
-              <p>There are no products here yet.</p>
-              <Link
-                href="/videos"
-                className="eie-link inline-flex min-h-[44px] items-center font-medium text-pomegranate underline underline-offset-4"
-              >
-                Shop videos
-              </Link>
+            <div className="mt-10 grid grid-cols-2 gap-x-5 gap-y-10 md:ml-2.5 md:grid-cols-3 md:gap-x-12 md:gap-y-14">
+              {PLACEHOLDER_PICKS.map((item, index) => {
+                const staggerClass =
+                  index % 2 === 1 ? "mt-6 md:mt-9" : "mt-0";
+
+                return (
+                  <div
+                    key={index}
+                    className={`block text-center ${staggerClass}`}
+                  >
+                    <div
+                      className={`relative aspect-square w-full rounded-full ${item.circle}`}
+                    />
+                    <span className="mt-3.5 block leading-[1.35] text-dark-green/60">
+                      Coming soon
+                    </span>
+                  </div>
+                );
+              })}
             </div>
           ) : (
             <div className="mt-10 grid grid-cols-2 gap-x-5 gap-y-10 md:ml-2.5 md:grid-cols-3 md:gap-x-12 md:gap-y-14">
