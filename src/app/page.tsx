@@ -80,8 +80,15 @@ export default function HomePage() {
         </div>
       </div>
 
-      {/* Bottom row: tiny emma in eden marker left + affiliate disclosure right */}
+      {/* Bottom row: affiliate disclosure left + tiny emma in eden marker right */}
       <footer className="mt-10 flex items-center justify-between gap-4 md:mt-4">
+        <Link
+          href="/disclosure"
+          className="eie-link inline-flex min-h-[44px] items-center text-[12px] text-pomegranate md:text-[clamp(12px,0.9vw,15px)]"
+        >
+          Affiliate disclosure
+        </Link>
+
         <Image
           src="/logo-full-name.svg"
           alt="Emma in Eden"
@@ -89,13 +96,6 @@ export default function HomePage() {
           height={16}
           className="h-[14px] w-auto md:h-[clamp(13px,1.1vw,18px)]"
         />
-
-        <Link
-          href="/disclosure"
-          className="eie-link inline-flex min-h-[44px] items-center text-[12px] text-pomegranate md:text-[clamp(12px,0.9vw,15px)]"
-        >
-          Affiliate disclosure
-        </Link>
       </footer>
     </main>
   );
