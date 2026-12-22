@@ -8,14 +8,14 @@ export default function HomePage() {
     "eie-link flex min-h-[72px] items-center whitespace-nowrap text-[24px] text-dark-green md:min-h-[clamp(60px,9.5vh,112px)] md:text-[clamp(20px,1.8vw,32px)]";
 
   return (
-    <main className="relative flex min-h-[100dvh] w-full flex-col justify-between overflow-x-clip px-6 pb-8 pt-5 md:flex-row md:items-stretch md:justify-between md:gap-[2.5vw] md:px-[2.8vw] md:py-[2vh]">
+    <main className="relative flex min-h-[100dvh] w-full flex-col overflow-x-clip px-6 pb-8 pt-5 md:flex-row md:items-stretch md:justify-between md:gap-[2.5vw] md:px-[2.8vw] md:py-[2vh]">
       {/* Mobile top-left logo */}
       <div className="mb-4 md:hidden">
         <BrandLogo />
       </div>
 
       {/* Left: massive poster-scale hero heading filling desktop width & height */}
-      <div className="flex items-center md:flex-1 md:pb-[3vh]">
+      <div className="mt-10 flex items-center md:mt-0 md:flex-1 md:pb-[3vh]">
         <div className="flex w-fit flex-col items-center">
           <h1>
             <Link
@@ -42,7 +42,7 @@ export default function HomePage() {
       </div>
 
       {/* Right column: logo + menu grouped together, disclosure pinned bottom */}
-      <div className="mt-8 flex flex-1 flex-col justify-between md:mt-0 md:w-[clamp(185px,15.5vw,280px)] md:flex-none md:shrink-0">
+      <div className="mt-24 flex flex-col md:mt-0 md:w-[clamp(185px,15.5vw,280px)] md:shrink-0">
         <div className="flex flex-col md:my-auto">
           <div className="hidden md:mb-6 md:block">
             <BrandLogo className="md:w-[clamp(135px,12vw,220px)]" />
@@ -87,7 +87,7 @@ export default function HomePage() {
           </nav>
         </div>
 
-        <div className="mt-16 flex flex-col items-center gap-3 md:mt-0">
+        <div className="mt-24 flex flex-col items-center gap-3 md:mt-0">
           <Image
             src="/logo-full-name.svg"
             alt="Emma in Eden"
