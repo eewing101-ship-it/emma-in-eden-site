@@ -1,11 +1,11 @@
-# Emma in Eden site copy, draft 7
+# Emma in Eden site copy, draft 8
 
 A shopping site. People come from a video, find the product and click through to buy it.
 
 | Page | Address |
 |---|---|
 | 1. Links (landing) | emmaineden.com |
-| 2. Shop by video | /videos |
+| 2. Shop videos | /videos |
 | 3. Products from one video | /videos/[video-name] |
 | 4. Shop all | /shop |
 | 5. Affiliate disclosure | /disclosure |
@@ -13,7 +13,7 @@ A shopping site. People come from a video, find the product and click through to
 
 Anything in [brackets] is a slot to fill.
 
-**Footer on every page:** As an Amazon Associate I earn from qualifying purchases. Other links may also pay me a commission, at no extra cost to you. · Affiliate disclosure · © 2026 Emma in Eden
+Everything shows in lowercase on the site except the affiliate line.
 
 ---
 
@@ -23,31 +23,30 @@ Anything in [brackets] is a slot to fill.
 
 **Name:** Emma in Eden
 
-**Line under it:** You'll find all the products from my videos here.
+**Links:**
 
-**Buttons:**
-
-1. Shop by video
+1. Shop videos (the big heading)
 2. Shop all
 3. TikTok
 4. Instagram
 5. Email me
+6. Affiliate disclosure (small, at the bottom)
 
 ---
 
-# 2. Shop by video
+# 2. Shop videos
 
-**Browser tab:** Shop by video | Emma in Eden
+**Browser tab:** Shop videos | Emma in Eden
 
-**Back link:** Back to links
+**Heading:** Shop videos
 
-**Heading:** Shop by video
-
-**Line under it:** Tap a video to see the products in it.
+**Line under it:** Tap the one you just watched.
 
 **Video tile:** [screenshot] + [short title]
 
 **Order:** newest first
+
+**Tag on the newest video:** New
 
 ---
 
@@ -55,21 +54,18 @@ Anything in [brackets] is a slot to fill.
 
 **Browser tab:** [Video title] | Emma in Eden
 
-**Back link:** All videos
-
-**Image:** [same screenshot]
-
 **Heading:** [Video title]
 
-**Note above the products:** These are affiliate links, so I may earn a commission if you buy through them.
+**Line under it:** Everything I used is here. Tap anything to see where it's from.
 
-**Product card:**
+**Note under the products:** Some of these links earn me a little something. As an Amazon Associate I earn from qualifying purchases.
 
+**Product:**
+
+- [Cut-out picture]
 - [Product name]
-- [One full sentence on what it does and why I chose it]
-- Button: Shop on Amazon
 
-**Link at the bottom:** Shop all products
+The whole thing is the link to the store.
 
 ---
 
@@ -77,17 +73,13 @@ Anything in [brackets] is a slot to fill.
 
 **Browser tab:** Shop all | Emma in Eden
 
-**Back link:** Back to links
-
 **Heading:** Shop all
 
-**Filters:** All · Pets · Home · Garden
+**Line under it:** Tap anything to see where it's from.
 
-**Note above the products:** These are affiliate links, so I may earn a commission if you buy through them.
+**Note under the products:** Some of these links earn me a little something. As an Amazon Associate I earn from qualifying purchases.
 
-**Product card:** same as page 3, plus a small link: See it in the video
-
-**If a filter is empty:** There are no products in this category yet.
+**Product:** same as page 3
 
 ---
 
@@ -113,7 +105,7 @@ If a brand has sent me a product for free or paid me to feature it, I'll always 
 
 **Heading:** Sorry, this page doesn't exist or may have moved.
 
-**Button:** Shop by video
+**Link:** Shop videos
 
 ---
 
@@ -127,7 +119,6 @@ If a brand has sent me a product for free or paid me to feature it, I'll always 
 
 - The Amazon Associate sentence is required wording. Keep it as written.
 - No typed-in prices, and no Amazon star ratings or customer reviews.
-- Change "Shop on Amazon" to the store's name for other retailers.
 - No photos of the house. Use close-up frames of the product for screenshots.
 - No location anywhere.
 - No em dashes.
@@ -135,7 +126,6 @@ If a brand has sent me a product for free or paid me to feature it, I'll always 
 # To fill in
 
 - [ ] Email address
-- [ ] Profile photo
+- [ ] Logo
 - [ ] Screenshot, title and products for each video
 - [ ] TikTok goes to @emma.ineden for now. Change it to @emma.in.eden in mid-January.
-- [ ] Change the copyright year to 2027 if the site launches in January
