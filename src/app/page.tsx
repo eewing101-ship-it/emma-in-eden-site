@@ -5,25 +5,22 @@ import { siteConfig } from "@/lib/site";
 
 export default function HomePage() {
   const linkClass =
-    "eie-link flex min-h-[68px] items-center whitespace-nowrap text-[24px] text-dark-green md:min-h-[clamp(64px,10vh,120px)] md:text-[clamp(22px,2vw,34px)]";
+    "eie-link flex min-h-[78px] items-center whitespace-nowrap text-[24px] text-dark-green md:min-h-[clamp(64px,10vh,120px)] md:text-[clamp(22px,2vw,34px)]";
 
   return (
-    <main className="relative flex min-h-screen w-full flex-col justify-between overflow-x-clip px-6 pb-6 pt-5 md:px-[3.5vw] md:pb-[2.5vh] md:pt-[2.5vh]">
+    <main className="relative flex min-h-screen w-full flex-col justify-between overflow-x-clip px-5 pb-8 pt-[14px] md:px-[3.5vw] md:pb-[2.5vh] md:pt-[2.5vh]">
       {/* Mobile top-left logo */}
-      <div className="mb-3 md:hidden">
+      <div className="mb-4 md:hidden">
         <BrandLogo />
       </div>
 
-      {/* Main row: hero left + unified logo/menu unit right */}
-      <div className="flex flex-1 flex-col md:flex-row md:items-center md:justify-between md:gap-[4vw]">
-        <div className="flex items-center">
+      {/* Main row: exact original mobile stack / desktop Option 2 layout */}
+      <div className="flex flex-col md:flex-1 md:flex-row md:items-center md:justify-between md:gap-[4vw]">
+        <div className="md:flex md:items-center">
           <h1>
             <Link
               href="/videos"
-              className="eie-link heading-display inline-block w-fit text-pomegranate"
-              style={{
-                fontSize: "clamp(96px, min(23vw, 43vh), 480px)",
-              }}
+              className="eie-link heading-display inline-block w-fit text-[clamp(108px,25.8vw,330px)] text-pomegranate md:text-[clamp(96px,min(23vw,43vh),480px)]"
             >
               <span className="shop-my-stacked">
                 <span>Shop</span>
@@ -34,7 +31,7 @@ export default function HomePage() {
           </h1>
         </div>
 
-        {/* Option 2: logo pulled down right above the menu as one unit */}
+        {/* Desktop Option 2: logo pulled down right above the menu as one unit */}
         <div className="mt-8 flex flex-col md:mt-0 md:w-[clamp(200px,19vw,340px)] md:shrink-0">
           <div className="mb-8 hidden md:block">
             <BrandLogo className="md:w-[clamp(150px,13.5vw,250px)]" />
@@ -43,7 +40,7 @@ export default function HomePage() {
           <nav
             aria-label="Links"
             className="menu-line flex flex-col pl-[26px] md:pl-[30px]"
-            style={{ "--line-inset": "22px" } as React.CSSProperties}
+            style={{ "--line-inset": "26px" } as React.CSSProperties}
           >
             <Link href="/shop" className={`${linkClass} font-medium`}>
               Shop all
