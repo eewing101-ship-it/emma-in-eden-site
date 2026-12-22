@@ -63,7 +63,7 @@ Between the two sizes, scale headings with `clamp()`. Switch to the phone layout
 
 **One video.** The order down the page is heading, products, then the affiliate line. The video itself isn't shown here. The products are arranged loosely on one large light green circle. The design shows three. For more than four, use the shop all layout in the same spot so the names stay readable.
 
-**Logo.** The dashed box is a placeholder. Emma is making the logo.
+**Logo.** Emma's handwritten "eie" with the pomegranate tulip, in dark green. The artwork is the SVG inside `design/pages.html`. It is 190px wide at the top right on desktop, lined up with the left edge of the menu, and 104px wide at the top left on phones. It links to the links page and its label is "Emma in Eden, home".
 
 ## Hover and tap
 
@@ -100,7 +100,6 @@ Turn off the movement for people who have `prefers-reduced-motion` set.
 
 ## Still needed
 
-- [ ] Logo, from Emma
 - [ ] Screenshot, title and product list for each video. The pictures in the design are stand-ins.
 - [ ] Product pictures that are allowed to be used and cut out. Amazon has its own rules about its images, so check them before editing any.
 - [ ] Email address

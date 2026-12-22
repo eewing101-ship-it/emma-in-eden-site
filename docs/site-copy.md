@@ -126,6 +126,5 @@ If a brand has sent me a product for free or paid me to feature it, I'll always 
 # To fill in
 
 - [ ] Email address
-- [ ] Logo
 - [ ] Screenshot, title and products for each video
 - [ ] TikTok goes to @emma.ineden for now. Change it to @emma.in.eden in mid-January.
