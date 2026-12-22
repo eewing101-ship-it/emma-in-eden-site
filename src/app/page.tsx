@@ -8,7 +8,7 @@ export default function HomePage() {
     "eie-link flex min-h-[72px] items-center whitespace-nowrap text-[24px] text-dark-green md:min-h-[clamp(60px,9.5vh,112px)] md:text-[clamp(20px,1.8vw,32px)]";
 
   return (
-    <main className="relative flex min-h-[100dvh] w-full flex-col overflow-x-clip px-6 pb-8 pt-5 md:flex-row md:items-stretch md:justify-between md:gap-[2.5vw] md:px-[2.8vw] md:py-[2vh]">
+    <main className="relative flex min-h-[100dvh] w-full flex-col overflow-x-clip px-6 pb-16 pt-5 md:flex-row md:items-stretch md:justify-between md:gap-[2.5vw] md:px-[2.8vw] md:py-[2vh]">
       {/* Mobile top-left logo */}
       <div className="mb-4 md:hidden">
         <BrandLogo />
