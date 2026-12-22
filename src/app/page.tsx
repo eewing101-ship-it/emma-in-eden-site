@@ -14,14 +14,11 @@ export default function HomePage() {
       </div>
 
       {/* Left: giant pomegranate heading link scaling to both width and height */}
-      <div className="flex flex-1 items-center">
+      <div className="flex flex-1 items-center md:pb-[4vh]">
         <h1>
           <Link
             href="/videos"
-            className="eie-link heading-display inline-block w-fit text-pomegranate"
-            style={{
-              fontSize: "clamp(96px, min(21vw, 39vh), 440px)",
-            }}
+            className="eie-link heading-display inline-block w-fit text-[clamp(96px,min(21vw,39vh),440px)] text-pomegranate md:text-[clamp(140px,min(24.5vw,45vh),520px)]"
           >
             <span className="shop-my-stacked">
               <span>Shop</span>
@@ -32,17 +29,18 @@ export default function HomePage() {
         </h1>
       </div>
 
-      {/* Right column: logo top, centered menu, disclosure pinned bottom */}
+      {/* Right column: logo + menu grouped together on desktop, disclosure pinned bottom */}
       <div className="mt-8 flex flex-col md:mt-0 md:w-[clamp(200px,19vw,340px)] md:shrink-0">
-        <div className="hidden md:block">
-          <BrandLogo className="md:w-[clamp(150px,14vw,260px)]" />
-        </div>
+        <div className="flex flex-col md:my-auto md:pb-[4vh]">
+          <div className="hidden md:mb-8 md:block">
+            <BrandLogo className="md:w-[clamp(150px,14vw,260px)]" />
+          </div>
 
-        <nav
-          aria-label="Links"
-          className="menu-line flex flex-col pl-[26px] md:my-auto md:pl-[30px]"
-          style={{ "--line-inset": "24px" } as React.CSSProperties}
-        >
+          <nav
+            aria-label="Links"
+            className="menu-line flex flex-col pl-[26px] md:pl-[30px]"
+            style={{ "--line-inset": "24px" } as React.CSSProperties}
+          >
           <Link href="/shop" className={`${linkClass} font-medium`}>
             Shop all
           </Link>
@@ -75,6 +73,8 @@ export default function HomePage() {
             Email me
           </Link>
         </nav>
+
+        </div>
 
         <div className="mt-10 md:mt-0">
           <Link
