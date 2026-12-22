@@ -1,7 +1,13 @@
 import Link from "next/link";
 import { siteConfig } from "@/lib/site";
 
-export type ActiveRoute = "home" | "videos" | "video" | "shop" | "disclosure";
+export type ActiveRoute =
+  | "home"
+  | "videos"
+  | "video"
+  | "shop"
+  | "contact"
+  | "disclosure";
 
 interface SideMenuProps {
   active: ActiveRoute;
@@ -9,13 +15,10 @@ interface SideMenuProps {
 }
 
 export function SideMenu({ active, variant }: SideMenuProps) {
-  const emailHref = siteConfig.email ? `mailto:${siteConfig.email}` : "";
-
   const renderExternalOrSlot = (
     label: string,
     href: string,
     className: string,
-    isEmail = false,
   ) => {
     if (!href) {
       return (
@@ -25,14 +28,6 @@ export function SideMenu({ active, variant }: SideMenuProps) {
         >
           {label}
         </span>
-      );
-    }
-
-    if (isEmail) {
-      return (
-        <a href={href} className={className}>
-          {label}
-        </a>
       );
     }
 
@@ -131,12 +126,13 @@ export function SideMenu({ active, variant }: SideMenuProps) {
         siteConfig.instagramUrl,
         desktopItemClass(false),
       )}
-      {renderExternalOrSlot(
-        "Email me",
-        emailHref,
-        desktopItemClass(false),
-        true,
-      )}
+      <Link
+        href="/contact"
+        aria-current={active === "contact" ? "page" : undefined}
+        className={desktopItemClass(active === "contact")}
+      >
+        Email me
+      </Link>
     </nav>
   );
 }

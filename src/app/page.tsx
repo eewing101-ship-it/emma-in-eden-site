@@ -3,8 +3,6 @@ import { BrandLogo } from "@/components/ui/BrandLogo";
 import { siteConfig } from "@/lib/site";
 
 export default function HomePage() {
-  const emailHref = siteConfig.email ? `mailto:${siteConfig.email}` : "";
-
   const linkClass =
     "eie-link flex min-h-[78px] items-center whitespace-nowrap text-[24px] text-dark-green md:min-h-[116px] md:text-[28px]";
 
@@ -74,18 +72,9 @@ export default function HomePage() {
                 Instagram
               </span>
             )}
-            {emailHref ? (
-              <a href={emailHref} className={linkClass}>
-                Email me
-              </a>
-            ) : (
-              <span
-                aria-disabled="true"
-                className={`${linkClass} cursor-default opacity-60`}
-              >
-                Email me
-              </span>
-            )}
+            <Link href="/contact" className={linkClass}>
+              Email me
+            </Link>
           </nav>
 
           <div className="mt-10 md:mt-16">
