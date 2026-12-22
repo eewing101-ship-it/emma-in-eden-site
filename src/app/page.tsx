@@ -80,8 +80,8 @@ export default function HomePage() {
         </div>
       </div>
 
-      {/* Bottom row: affiliate disclosure left + tiny emma in eden marker right */}
-      <footer className="mt-10 flex items-center justify-between gap-4 md:mt-4">
+      {/* Bottom row: mobile (disclosure left, marker right) / desktop (marker left, disclosure right) */}
+      <footer className="mt-10 flex items-center justify-between gap-4 md:mt-4 md:flex-row-reverse">
         <Link
           href="/disclosure"
           className="eie-link inline-flex min-h-[44px] items-center text-[12px] text-pomegranate md:text-[clamp(12px,0.9vw,15px)]"
