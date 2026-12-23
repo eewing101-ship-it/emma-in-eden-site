@@ -8,79 +8,77 @@ export default function HomePage() {
     "eie-link flex min-h-[72px] items-center whitespace-nowrap text-[24px] text-dark-green md:min-h-[clamp(60px,9.5vh,112px)] md:text-[clamp(20px,1.8vw,32px)]";
 
   return (
-    <main className="relative flex min-h-[100dvh] w-full flex-col overflow-x-clip px-6 pb-16 pt-5 md:gap-[2vh] md:px-[2.8vw] md:py-[2vh]">
+    <main className="relative flex min-h-[100dvh] w-full flex-col overflow-x-clip px-6 pb-16 pt-5 md:grid md:grid-cols-[max-content_1fr] md:grid-rows-[1fr_auto] md:gap-x-[2.5vw] md:gap-y-4 md:px-[2.8vw] md:py-[2vh]">
       {/* Mobile top-left logo */}
       <div className="mb-4 md:hidden">
         <BrandLogo />
       </div>
 
-      {/* Main content row */}
-      <div className="flex flex-col md:flex-1 md:flex-row md:items-center md:justify-between md:gap-[2.5vw]">
-        {/* Left: massive poster-scale hero heading filling desktop width & height */}
-        <div className="mt-10 flex items-center md:mt-0 md:flex-1">
-          <h1>
-            <Link
-              href="/videos"
-              className="eie-link heading-display inline-block w-fit text-[clamp(96px,min(21vw,39vh),440px)] text-pomegranate md:text-[clamp(180px,min(26.5vw,52vh),620px)]"
-            >
-              <span className="shop-my-stacked">
-                <span>Shop</span>
-                <span className="my-word">my</span>
-              </span>
-              <span className="block">videos</span>
-            </Link>
-          </h1>
+      {/* Left: massive poster-scale hero heading */}
+      <div className="mt-10 flex items-center md:col-start-1 md:row-start-1 md:mt-0">
+        <h1>
+          <Link
+            href="/videos"
+            className="eie-link heading-display inline-block w-fit text-[clamp(96px,min(21vw,39vh),440px)] text-pomegranate md:text-[clamp(180px,min(26.5vw,52vh),620px)]"
+          >
+            <span className="shop-my-stacked">
+              <span>Shop</span>
+              <span className="my-word">my</span>
+            </span>
+            <span className="block">videos</span>
+          </Link>
+        </h1>
+      </div>
+
+      {/* Right column: logo + menu grouped together */}
+      <div className="mt-24 flex flex-col md:col-start-2 md:row-start-1 md:mt-0 md:w-[clamp(185px,15.5vw,280px)] md:self-center md:justify-self-end">
+        <div className="hidden md:mb-6 md:block">
+          <BrandLogo className="md:w-[clamp(135px,12vw,220px)]" />
         </div>
 
-        {/* Right column: logo + menu grouped together */}
-        <div className="mt-24 flex flex-col md:mt-0 md:w-[clamp(185px,15.5vw,280px)] md:shrink-0">
-          <div className="hidden md:mb-6 md:block">
-            <BrandLogo className="md:w-[clamp(135px,12vw,220px)]" />
-          </div>
-
-          <nav
-            aria-label="Links"
-            className="menu-line flex flex-col pl-[26px] md:pl-[26px]"
-            style={{ "--line-inset": "22px" } as React.CSSProperties}
+        <nav
+          aria-label="Links"
+          className="menu-line flex flex-col pl-[26px] md:pl-[26px]"
+          style={{ "--line-inset": "22px" } as React.CSSProperties}
+        >
+          <Link href="/shop" className={`${linkClass} font-medium`}>
+            Shop all
+          </Link>
+          <a
+            href={siteConfig.tiktokUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={linkClass}
           >
-            <Link href="/shop" className={`${linkClass} font-medium`}>
-              Shop all
-            </Link>
+            TikTok
+          </a>
+          {siteConfig.instagramUrl ? (
             <a
-              href={siteConfig.tiktokUrl}
+              href={siteConfig.instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
               className={linkClass}
             >
-              TikTok
+              Instagram
             </a>
-            {siteConfig.instagramUrl ? (
-              <a
-                href={siteConfig.instagramUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={linkClass}
-              >
-                Instagram
-              </a>
-            ) : (
-              <span
-                aria-disabled="true"
-                className={`${linkClass} cursor-default opacity-60`}
-              >
-                Instagram
-              </span>
-            )}
-            <Link href="/contact" className={linkClass}>
-              Email me
-            </Link>
-          </nav>
-        </div>
+          ) : (
+            <span
+              aria-disabled="true"
+              className={`${linkClass} cursor-default opacity-60`}
+            >
+              Instagram
+            </span>
+          )}
+          <Link href="/contact" className={linkClass}>
+            Email me
+          </Link>
+        </nav>
       </div>
 
-      {/* Bottom row: mobile stacked / desktop same horizontal line */}
-      <footer className="mt-32 flex flex-col items-center gap-3 md:mt-0 md:flex-row md:items-center md:justify-between md:gap-[2.5vw]">
-        <div className="flex justify-center md:flex-1 md:justify-start">
+      {/* Mobile bottom stack: emma in eden above affiliate disclosure */}
+      <footer className="mt-32 flex flex-col items-center gap-3 md:contents">
+        {/* Desktop: bottom-left cell, centered directly under shop my videos */}
+        <div className="flex justify-center md:col-start-1 md:row-start-2 md:items-center md:justify-self-center">
           <Image
             src="/logo-full-name.svg"
             alt="Emma in Eden"
@@ -90,7 +88,8 @@ export default function HomePage() {
           />
         </div>
 
-        <div className="flex justify-center md:w-[clamp(185px,15.5vw,280px)] md:shrink-0">
+        {/* Desktop: bottom-right cell, centered under menu, same horizontal line */}
+        <div className="flex justify-center md:col-start-2 md:row-start-2 md:w-[clamp(185px,15.5vw,280px)] md:items-center md:justify-self-end">
           <Link
             href="/disclosure"
             className="eie-link inline-flex min-h-[44px] items-center whitespace-nowrap text-[12px] text-pomegranate md:min-h-0 md:py-1 md:text-[clamp(11px,0.8vw,14px)]"
