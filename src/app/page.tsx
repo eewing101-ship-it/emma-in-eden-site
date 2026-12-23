@@ -78,7 +78,7 @@ export default function HomePage() {
       {/* Mobile bottom stack: emma in eden above affiliate disclosure */}
       <footer className="mt-32 flex flex-col items-center gap-3 md:contents">
         {/* Desktop: bottom-left cell, centered directly under shop my videos */}
-        <div className="flex items-center justify-center md:col-start-1 md:row-start-2 md:self-center md:justify-self-center">
+        <div className="flex items-end justify-center md:col-start-1 md:row-start-2 md:self-end md:justify-self-center">
           <Image
             src="/logo-full-name.svg"
             alt="Emma in Eden"
@@ -88,11 +88,11 @@ export default function HomePage() {
           />
         </div>
 
-        {/* Desktop: bottom-right cell, centered under menu, exact same vertical center */}
-        <div className="flex items-center justify-center md:col-start-2 md:row-start-2 md:w-[clamp(185px,15.5vw,280px)] md:self-center md:justify-self-end">
+        {/* Desktop: bottom-right cell, centered under menu, exact same writing baseline */}
+        <div className="flex items-end justify-center md:col-start-2 md:row-start-2 md:w-[clamp(185px,15.5vw,280px)] md:self-end md:justify-self-end">
           <Link
             href="/disclosure"
-            className="eie-link inline-flex min-h-[44px] items-center whitespace-nowrap text-[12px] text-pomegranate md:min-h-0 md:py-0 md:leading-none md:text-[clamp(11px,0.8vw,14px)]"
+            className="eie-link inline-flex min-h-[44px] items-center whitespace-nowrap text-[12px] text-pomegranate md:min-h-0 md:pb-[3px] md:leading-none md:text-[clamp(11px,0.8vw,14px)]"
           >
             Affiliate disclosure
           </Link>
