@@ -92,7 +92,7 @@ export default function HomePage() {
         <div className="flex items-end justify-center md:col-start-2 md:row-start-2 md:w-[clamp(185px,15.5vw,280px)] md:self-end md:justify-self-end">
           <Link
             href="/disclosure"
-            className="eie-link inline-flex min-h-[44px] items-center whitespace-nowrap text-[12px] text-pomegranate md:min-h-0 md:pb-[3px] md:leading-none md:text-[clamp(11px,0.8vw,14px)]"
+            className="eie-link inline-flex min-h-[44px] items-center whitespace-nowrap text-[12px] text-pomegranate md:min-h-0 md:translate-y-[2px] md:pb-0 md:leading-none md:text-[clamp(11px,0.8vw,14px)]"
           >
             Affiliate disclosure
           </Link>
